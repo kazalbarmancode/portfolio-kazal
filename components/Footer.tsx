@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -5,10 +6,10 @@ import { motion } from "framer-motion";
 import {
   ArrowUp,
   BriefcaseBusiness,
-  Heart,
   Mail,
 } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
+import Image from "next/image";
 
 const CONTACT_EMAIL = "kazalbarman@gmail.com";
 
@@ -21,6 +22,28 @@ const footerLinks = [
   { name: "Contact", href: "#contact" },
 ];
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.12,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 22 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.55,
+      ease: "easeOut" as const,
+    },
+  },
+};
+
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
@@ -29,21 +52,41 @@ export default function Footer() {
       {/* Violet, Purple & Magenta Ambient Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-16 left-1/2 h-72 w-[34rem] -translate-x-1/2 rounded-full bg-purple-600/25 blur-[135px]"
+        className="pointer-events-none absolute -bottom-16 left-1/2 h-72 w-136 -translate-x-1/2 rounded-full bg-purple-600/25 blur-[135px]"
       />
+
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-10 left-10 h-60 w-60 rounded-full bg-violet-500/15 blur-[120px]"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl">
-        <div className="grid gap-12 pb-12 md:grid-cols-2 lg:grid-cols-4">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          className="grid gap-12 pb-12 md:grid-cols-2 lg:grid-cols-4"
+        >
           {/* Brand */}
-          <div className="lg:col-span-2">
-            <Link href="#home" className="group inline-flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 via-purple-600 to-fuchsia-600 text-base font-black text-white shadow-[0_0_22px_rgba(168,85,247,0.45)] transition duration-300 group-hover:scale-105">
-                KB
+          <motion.div
+            variants={itemVariants}
+            className="lg:col-span-2"
+          >
+            <Link
+              href="#home"
+              className="group inline-flex items-center gap-3"
+            >
+              <div className="relative h-11 w-11 overflow-hidden rounded-xl border-2 border-violet-400/60 shadow-[0_0_20px_rgba(168,85,247,0.5)] transition duration-300 group-hover:scale-105 group-hover:shadow-[0_0_28px_rgba(168,85,247,0.75)]">
+                <Image
+                  src="/images/My pic.jpg"
+                  alt="Kazal Barman"
+                  fill
+                  sizes="44px"
+                  className="object-cover"
+                />
               </div>
+
               <span className="text-xl font-bold text-white">
                 Kazal <span className="gradient-text">Barman</span>
               </span>
@@ -54,57 +97,76 @@ export default function Footer() {
               responsive and user-friendly digital experiences.
             </p>
 
+            {/* Social Links */}
             <div className="mt-6 flex gap-3">
-              <a
+              <motion.a
                 href="https://github.com/kazalbarmancode"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="flex h-11 w-11 items-center justify-center rounded-xl border border-violet-300/20 bg-white/[0.04] text-gray-200 transition hover:-translate-y-0.5 hover:border-violet-300/60 hover:bg-violet-500/20 hover:text-violet-200"
+                whileHover={{ y: -5, scale: 1.08 }}
+                whileTap={{ scale: 0.95 }}
+                className="flex h-11 w-11 items-center justify-center rounded-xl border border-violet-300/20 bg-white/4 text-gray-200 transition hover:border-violet-300/60 hover:bg-violet-500/20 hover:text-violet-200"
               >
                 <FaGithub size={20} />
-              </a>
+              </motion.a>
 
-              <a
+              <motion.a
                 href="https://www.linkedin.com/in/kazal-barman11"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="flex h-11 w-11 items-center justify-center rounded-xl border border-violet-300/20 bg-white/[0.04] text-gray-200 transition hover:-translate-y-0.5 hover:border-violet-300/60 hover:bg-violet-500/20 hover:text-violet-200"
+                whileHover={{ y: -5, scale: 1.08 }}
+                whileTap={{ scale: 0.95 }}
+                className="flex h-11 w-11 items-center justify-center rounded-xl border border-violet-300/20 bg-white/4 text-gray-200 transition hover:border-violet-300/60 hover:bg-violet-500/20 hover:text-violet-200"
               >
                 <BriefcaseBusiness size={21} />
-              </a>
+              </motion.a>
 
-              <a
+              <motion.a
                 href={`mailto:${CONTACT_EMAIL}`}
                 aria-label="Email"
-                className="flex h-11 w-11 items-center justify-center rounded-xl border border-violet-300/20 bg-white/[0.04] text-gray-200 transition hover:-translate-y-0.5 hover:border-violet-300/60 hover:bg-violet-500/20 hover:text-violet-200"
+                whileHover={{ y: -5, scale: 1.08 }}
+                whileTap={{ scale: 0.95 }}
+                className="flex h-11 w-11 items-center justify-center rounded-xl border border-violet-300/20 bg-white/4 text-gray-200 transition hover:border-violet-300/60 hover:bg-violet-500/20 hover:text-violet-200"
               >
                 <Mail size={20} />
-              </a>
+              </motion.a>
             </div>
-          </div>
+          </motion.div>
 
           {/* Quick Links */}
-          <div>
-            <h3 className="mb-6 text-lg font-bold text-white">Quick Links</h3>
+          <motion.div variants={itemVariants}>
+            <h3 className="mb-6 text-lg font-bold text-white">
+              Quick Links
+            </h3>
 
             <ul className="space-y-3.5">
-              {footerLinks.map((link) => (
-                <li key={link.name}>
+              {footerLinks.map((link, index) => (
+                <motion.li
+                  key={link.name}
+                  initial={{ opacity: 0, x: -12 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{
+                    duration: 0.35,
+                    delay: index * 0.06,
+                  }}
+                >
                   <a
                     href={link.href}
-                    className="text-sm font-medium text-gray-200/80 transition hover:pl-2 hover:text-violet-300"
+                    className="group inline-flex items-center gap-2 text-sm font-medium text-gray-200/80 transition duration-300 hover:translate-x-1 hover:text-violet-300"
                   >
+                    <span className="h-1.5 w-1.5 rounded-full bg-violet-400 opacity-0 transition group-hover:opacity-100" />
                     {link.name}
                   </a>
-                </li>
+                </motion.li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
           {/* Contact */}
-          <div>
+          <motion.div variants={itemVariants}>
             <h3 className="mb-6 text-lg font-bold text-white">
               Let&apos;s Connect
             </h3>
@@ -114,41 +176,40 @@ export default function Footer() {
               together.
             </p>
 
-            <a
+            <motion.a
               href={`mailto:${CONTACT_EMAIL}`}
+              whileHover={{ y: -3, scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
               className="mt-5 inline-flex items-center gap-2 rounded-full border border-violet-300/30 bg-violet-500/15 px-4 py-2 text-sm font-semibold text-violet-200 transition hover:border-violet-300/60 hover:bg-violet-500/25 hover:text-white"
             >
               <Mail size={16} />
               <span>Get In Touch</span>
-            </a>
-          </div>
-        </div>
+            </motion.a>
+          </motion.div>
+        </motion.div>
 
         {/* Bottom Bar */}
-        <div className="flex flex-col items-center justify-between gap-5 border-t border-violet-300/15 py-7 text-center sm:flex-row sm:text-left">
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="flex flex-col items-center justify-between gap-5 border-t border-violet-300/15 py-7 text-center sm:flex-row sm:text-left"
+        >
           <p className="text-xs text-gray-300/75 sm:text-sm">
             © {currentYear} Kazal Barman. All rights reserved.
           </p>
 
-          <p className="flex items-center gap-1.5 text-xs text-gray-300/75 sm:text-sm">
-            Made with{" "}
-            <Heart
-              size={14}
-              className="fill-fuchsia-400 text-fuchsia-400 drop-shadow-[0_0_8px_rgba(232,121,249,0.6)]"
-            />{" "}
-            by Kazal
-          </p>
-
           <motion.a
             href="#home"
-            whileHover={{ y: -4 }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={{ y: -5, scale: 1.08 }}
+            whileTap={{ scale: 0.92 }}
             aria-label="Back to top"
             className="flex h-10 w-10 items-center justify-center rounded-xl border border-violet-300/35 bg-violet-500/15 text-violet-200 shadow-[0_0_18px_rgba(168,85,247,0.25)] transition hover:border-violet-300/70 hover:bg-violet-500/25 hover:text-white"
           >
             <ArrowUp size={20} />
           </motion.a>
-        </div>
+        </motion.div>
       </div>
     </footer>
   );

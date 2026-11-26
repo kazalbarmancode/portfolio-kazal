@@ -1,10 +1,18 @@
+
 "use client";
 
 import { motion } from "framer-motion";
-import { Code2, Mail, MapPin, Phone, Rocket, Target, ArrowRight } from "lucide-react";
+import {
+  Code2,
+  Mail,
+  MapPin,
+  Rocket,
+  Target,
+  ArrowRight,
+} from "lucide-react";
 import Image from "next/image";
 
-// চাইলে public/ ফোল্ডারে ছবি রেখে নিচে পাথ দিতে পারেন (যেমন: "/about-setup.jpg")
+// চাইলে public/ ফোল্ডারে ছবি রেখে এখানে path দিতে পারো
 const ABOUT_IMAGE = "";
 
 const highlights = [
@@ -35,11 +43,7 @@ const contactInfo = [
     icon: Mail,
     label: "Email",
     value: "kazalbarman@gmail.com",
-  },
-  {
-    icon: Phone,
-    label: "Phone",
-    value: "+880 1700 000000",
+    href: "mailto:kazalbarman@gmail.com",
   },
 ];
 
@@ -81,9 +85,9 @@ export default function About() {
           </p>
         </motion.div>
 
-        {/* Main About Grid (First Design Inspired: Bio Left + Info Card Right) */}
+        {/* Main About Grid */}
         <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Left Bio & Highlights (7 Columns) */}
+          {/* Left Bio & Highlights */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -102,9 +106,9 @@ export default function About() {
 
             <p className="mt-5 text-sm leading-8 text-gray-200/90 sm:text-base">
               I&apos;m Kazal Barman, a passionate Full Stack Developer from
-              Bangladesh. I love building innovative web solutions, working with
-              Next.js, React, TypeScript, Node.js and MongoDB, and constantly
-              learning new technologies.
+              Bangladesh. I love building innovative web solutions, working
+              with Next.js, React, TypeScript, Node.js and MongoDB, and
+              constantly learning new technologies.
             </p>
 
             <p className="mt-4 text-sm leading-8 text-gray-300/85 sm:text-base">
@@ -138,12 +142,14 @@ export default function About() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.45, delay: index * 0.1 }}
-                    className="rounded-2xl border border-violet-300/15 bg-white/[0.04] p-4 transition duration-300 hover:-translate-y-1 hover:border-violet-300/40 hover:bg-violet-500/10"
+                    className="rounded-2xl border border-violet-300/15 bg-white/4 p-4 transition duration-300 hover:-translate-y-1 hover:border-violet-300/40 hover:bg-violet-500/10"
                   >
                     <Icon className="mb-3 text-violet-300" size={22} />
+
                     <h4 className="text-sm font-semibold text-white">
                       {item.title}
                     </h4>
+
                     <p className="mt-1.5 text-xs leading-6 text-gray-300/80">
                       {item.description}
                     </p>
@@ -153,7 +159,7 @@ export default function About() {
             </div>
           </motion.div>
 
-          {/* Right Quick Info Card & Visual (5 Columns) */}
+          {/* Right Quick Info Card & Visual */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -163,7 +169,7 @@ export default function About() {
           >
             {/* Optional Image Card */}
             {ABOUT_IMAGE && (
-              <div className="glass-card relative aspect-[16/10] w-full overflow-hidden rounded-3xl p-2">
+              <div className="glass-card relative aspect-16/10 w-full overflow-hidden rounded-3xl p-2">
                 <div className="relative h-full w-full overflow-hidden rounded-2xl">
                   <Image
                     src={ABOUT_IMAGE}
@@ -176,29 +182,40 @@ export default function About() {
               </div>
             )}
 
-            {/* Location / Email / Phone Card */}
+            {/* Location & Email Card */}
             <div className="glass-card rounded-3xl p-6 sm:p-7">
               <div className="flex flex-col gap-5">
                 {contactInfo.map((info) => {
                   const Icon = info.icon;
 
-                  return (
-                    <div
-                      key={info.label}
-                      className="flex items-center gap-4 rounded-2xl border border-violet-300/15 bg-white/[0.03] p-4 transition duration-300 hover:border-violet-300/35 hover:bg-violet-500/10"
-                    >
+                  const content = (
+                    <div className="flex items-center gap-4 rounded-2xl border border-violet-300/15 bg-white/3 p-4 transition duration-300 hover:border-violet-300/35 hover:bg-violet-500/10">
                       <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-violet-300/25 bg-violet-500/15 text-violet-300 shadow-[0_0_20px_rgba(168,85,247,0.2)]">
                         <Icon size={20} />
                       </div>
+
                       <div className="min-w-0">
                         <p className="text-xs font-medium text-gray-300/75">
                           {info.label}
                         </p>
+
                         <p className="mt-0.5 truncate text-sm font-semibold text-white sm:text-base">
                           {info.value}
                         </p>
                       </div>
                     </div>
+                  );
+
+                  return info.href ? (
+                    <a
+                      key={info.label}
+                      href={info.href}
+                      className="block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    <div key={info.label}>{content}</div>
                   );
                 })}
               </div>

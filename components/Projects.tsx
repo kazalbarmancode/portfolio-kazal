@@ -11,31 +11,31 @@ const projects = [
     category: "Full Stack Web Application",
     description:
       "A modern salon and beauty wellness booking platform where users can explore services across categories and manage appointments.",
-    image: "/projects/salonbook.png",
+    image: "/images/salonbook.png",
     technologies: ["Next.js", "TypeScript", "MongoDB", "Tailwind CSS"],
-    live: "https://solonbook-client-obo9.vercel.app/",
-    github: "https://github.com/kazalbarmancode",
+    live: "https://solonbook-client-obo9.vercel.app",
+    github: "https://github.com/kazalbarmancode/solonbook-client",
   },
   {
     title: "StudioSpace",
     category: "Full Stack Platform",
     description:
       "A full-stack studio rental and travel package booking platform featuring modern UI components, authentication and backend APIs.",
-    image: "/projects/project-2.png",
+    image: "/images/studiospace.png",
     technologies: ["Next.js", "Express.js", "MongoDB", "Tailwind CSS"],
-    live: "https://cat-harry.vercel.app/",
-    github: "https://github.com/kazalbarmancode",
+    live: "https://cat-harry.vercel.app",
+    github: "https://github.com/kazalbarmancode/cat-harry",
   },
   {
-    title: "Wanderlust",
-    category: "Travel Booking App",
-    description:
-      "A full-stack travel destination booking web application with authentication, REST APIs and responsive layouts.",
-    image: "/projects/project-3.png",
-    technologies: ["React", "Express.js", "MongoDB", "Tailwind CSS"],
-    live: "https://woderlust-servar.vercel.app/",
-    github: "https://github.com/kazalbarmancode",
-  },
+  title: "Bazardor",
+  category: "Daily Bazar Price Tracker",
+  description:
+    "A full-stack daily bazar price tracking platform where users can explore and monitor everyday grocery and essential product prices.",
+  image: "/images/bazardor.png",
+  technologies: ["React", "Express.js", "MongoDB", "Tailwind CSS"],
+  live: "https://bazar-dor-brown.vercel.app",
+  github: "https://github.com/kazalbarmancode/bazar-dor",
+},
 ]
 
 export default function Projects() {
@@ -92,7 +92,7 @@ export default function Projects() {
               className="glass-card group overflow-hidden rounded-3xl transition duration-300 hover:-translate-y-2 hover:border-violet-300/45 hover:shadow-[0_18px_50px_rgba(147,51,234,0.32)]"
             >
               {/* Project Image */}
-              <div className="relative aspect-16/10 overflow-hidden bg-gradient-to-br from-violet-900/40 to-[#180c30]">
+              <div className="relative aspect-16/10 overflow-hidden bg-linear-to-br from-violet-900/40 to-[#180c30]">
                 <Image
                   src={project.image}
                   alt={project.title}
@@ -101,7 +101,7 @@ export default function Projects() {
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                 />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-[#130828]/80 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-[#130828]/80 via-transparent to-transparent" />
 
                 <span className="absolute bottom-4 left-4 rounded-full border border-violet-300/25 bg-[#1b0d38]/75 px-3 py-1.5 text-xs font-medium text-violet-200 backdrop-blur-xl">
                   {project.category}
@@ -149,7 +149,7 @@ export default function Projects() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={`GitHub repository for ${project.title}`}
-                    className="flex h-11 w-11 items-center justify-center rounded-xl border border-violet-300/20 bg-white/[0.04] text-gray-200 transition hover:-translate-y-0.5 hover:border-violet-300/60 hover:bg-violet-500/20 hover:text-violet-200"
+                    className="flex h-11 w-11 items-center justify-center rounded-xl border border-violet-300/20 bg-white/4 text-gray-200 transition hover:-translate-y-0.5 hover:border-violet-300/60 hover:bg-violet-500/20 hover:text-violet-200"
                   >
                     <FaGithub size={19} />
                   </a>

@@ -28,7 +28,7 @@ const experiences = [
 const education = [
   {
     title: "Political Science (Undergraduate)",
-    institution: "Fulchari Govt. Collage",
+    institution: "Fulcharri",
     period: "2024 - Present",
     description:
       "Pursuing undergraduate studies in Political Science while actively building full-stack web applications and real-world projects.",
@@ -107,7 +107,7 @@ export default function Experience() {
                   transition={{ duration: 0.5, delay: index * 0.12 }}
                   className="group relative"
                 >
-                  <div className="absolute top-7 -left-[31px] h-3.5 w-3.5 rounded-full border-2 border-violet-300 bg-[#1a0b33] shadow-[0_0_14px_rgba(192,132,252,0.85)]" />
+                  <div className="absolute top-7 -left-7 h-3.5 w-3.5 rounded-full border-2 border-violet-300 bg-[#1a0b33] shadow-[0_0_14px_rgba(192,132,252,0.85)]" />
 
                   <div className="glass-card rounded-2xl p-6 transition duration-300 hover:-translate-y-1 hover:border-violet-300/45 hover:shadow-[0_16px_45px_rgba(139,92,246,0.3)]">
                     <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -115,7 +115,7 @@ export default function Experience() {
                         Experience
                       </span>
 
-                      <span className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-gray-200/85">
+                      <span className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/4 px-3 py-1 text-xs text-gray-200/85">
                         <CalendarDays size={13} className="text-violet-300" />
                         {item.period}
                       </span>
@@ -157,15 +157,15 @@ export default function Experience() {
                   transition={{ duration: 0.5, delay: index * 0.12 }}
                   className="group relative"
                 >
-                  <div className="absolute top-7 -left-[31px] h-3.5 w-3.5 rounded-full border-2 border-purple-300 bg-[#1a0b33] shadow-[0_0_14px_rgba(232,121,249,0.85)]" />
+                  <div className="absolute top-7 -left-7 h-3.5 w-3.5 rounded-full border-2 border-purple-300 bg-[#1a0b33] shadow-[0_0_14px_rgba(232,121,249,0.85)]" />
 
-                  <div className="glass-card rounded-2xl p-6 transition duration-300 hover:-translate-y-1 hover:border-purple-300/45 hover:shadow-[0_16px_45px_rgba(168,85,247,0.3)]">
+                  <div className="glass-card rounded-2xl p-6 transition duration-300 hover:-translate-y-1 hover:border-purple-300/45 hover:shadow-[0_16px_45px_rgba(232,121,249,0.85)rgba(168,85,247,0.)]">
                     <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                       <span className="rounded-full border border-purple-300/25 bg-purple-500/15 px-3 py-1 text-xs font-medium text-purple-200">
                         Education
                       </span>
 
-                      <span className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-gray-200/85">
+                      <span className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/4 px-3 py-1 text-xs text-gray-200/85">
                         <CalendarDays size={13} className="text-purple-300" />
                         {item.period}
                       </span>
@@ -179,7 +179,7 @@ export default function Experience() {
                       {item.institution}
                     </p>
 
-                    <p className="mt-3.5 text-sm leading-7 text-gray-200/85">
+                    <p className="mt-3.5 text-sm leading-7 text-">
                       {item.description}
                     </p>
                   </div>
