@@ -25,6 +25,11 @@ export const metadata: Metadata = {
   title: "Kazal Barman | Full Stack Developer",
   description:
     "Full Stack Web Developer building modern, scalable and user-friendly web applications with Next.js, React, TypeScript, Node.js and MongoDB.",
+     icons: {
+    icon: "/images/favicon.png",
+    shortcut: "/images/favicon.png",
+    apple: "/images/favicon.png",
+  },
 }
 
 export default function RootLayout({
